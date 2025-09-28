@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>شركة البيارق الكويتية — serafrozen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c141f; --panel:#0e1728; --ink:#0b1220; --text:#e9f2ff; --muted:#9db1cc;
+      --soft:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12);
+      --primary:#26b0ff; --secondary:#00d4c0;
+      --grad:linear-gradient(135deg,#26b0ff 0%, #00d4c0 50%, #22d3ee 100%);
+      --ring:rgba(38,176,255,.35); --radius:18px;
+      --shadow-lg:0 18px 60px rgba(0,0,0,.45); --shadow-md:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 500px at 60% -5%, rgba(38,176,255,.12), transparent 60%), #0a111a;
+      font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Tajawal","Cairo",sans-serif;
+      color:var(--text);
+    }
+    a{text-decoration:none;color:inherit}
+    /* Topbar */
+    .topbar{position:sticky; top:0; z-index:1000; backdrop-filter: blur(10px) saturate(1.2); background:linear-gradient(180deg, rgba(12,20,31,.9), rgba(12,20,31,.65)); border-bottom:1px solid var(--stroke)}
+    .nav{max-width:1160px; margin:auto; padding:.8rem 1rem; display:flex; align-items:center; justify-content:space-between}
+    .links{display:flex; gap:1rem}
+    .links a{padding:.5rem .8rem; border-radius:999px; color:#cfe3ff}
+    .links a:hover{background:var(--soft)}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:.4rem; border:none; cursor:pointer; font-weight:800; color:#04121e; background:var(--grad); padding:.75rem 1rem; border-radius:999px; box-shadow:0 10px 24px var(--ring); transition:transform .15s ease, filter .2s ease}
+    .btn:hover{transform:translateY(-2px); filter:saturate(1.05)}
+    .chip{background:var(--soft); border:1px solid var(--stroke); border-radius:999px; padding:.38rem .7rem; color:#cfe3ff; font-weight:700}
+    /* Brand hero (transparent bg + centered logo) */
+    .brand-hero{position:relative; max-width:1160px; margin:1.4rem auto 0; padding:1.6rem 1rem 0; text-align:center}
+    .brand-bg{
+      position:absolute; inset:-40px 0 auto 0; top:-20px; z-index:-1; height:360px;
+      background:
+        radial-gradient(500px 220px at 50% 0%, rgba(255,255,255,.12), transparent 60%),
+        url("images/1.jpg") center/contain no-repeat; /* استبدل بـ PNG شفاف عند توفره */
+      opacity:.10; filter:grayscale(20%) blur(0px) drop-shadow(0 8px 30px rgba(0,0,0,.35));
+      pointer-events:none;
+    }
+    .brand-logo{
+      width:min(220px,42vw); height:min(220px,42vw); margin:0 auto 1rem; border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center; box-shadow: var(--shadow-lg); overflow:hidden; position:relative;
+    }
+    .brand-logo::after{content:""; position:absolute; inset:-30%; background: radial-gradient(600px 280px at 50% 0%, rgba(255,255,255,.13), transparent 50%)}
+    .brand-logo img{width:78%; height:78%; object-fit:contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+    .brand-text h1{margin:.2rem 0 0; font-size:1.7rem; font-weight:800}
+    .brand-text p{margin:.2rem 0 0; color:#b6c7e0; font-weight:600}
+    /* Promo with countdown */
+    .promo{max-width:1160px; margin:1.2rem auto; padding:0 1rem}
+    .promo-bar{background: linear-gradient(135deg, rgba(38,176,255,.18), rgba(0,212,192,.18)); border:1px solid rgba(255,255,255,.14); border-radius:999px; padding:.7rem 1rem; display:flex; align-items:center; gap:.9rem; justify-content:space-between; box-shadow: var(--shadow-md); flex-wrap:wrap}
+    .promo-left{display:flex; align-items:center; gap:.7rem; min-width:240px}
+    .pulse{width:12px; height:12px; border-radius:50%; background:#22d3ee; box-shadow:0 0 0 0 rgba(34,211,238,.7); animation:pulse 1.8s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}70%{box-shadow:0 0 0 14px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+    .countdown{display:flex; align-items:center; gap:.4rem}
+    .time{background:#0b1628; border:1px solid rgba(255,255,255,.14); color:#d6e6ff; border-radius:14px; padding:.45rem .6rem; min-width:48px; text-align:center; font-weight:800}
+    main{max-width:1160px; margin:auto; padding:1rem}
+    .section{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12); border-radius: var(--radius); box-shadow: var(--shadow-md); padding:1.2rem; margin:1rem 0}
+    .section h2{margin:.2rem 0 1rem; font-size:1.25rem; border-right:6px solid #22d3ee; padding-right:.6rem}
+    .lead{color:#a9b8d2; line-height:1.9}
+    /* Products grid + simple pricing */
+    .grid{display:grid; gap:1rem; grid-template-columns: repeat(12, 1fr)}
+    .product-card{grid-column: span 12; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.14); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow: var(--shadow-md); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; position:relative}
+    .product-card:hover{transform:translateY(-4px); box-shadow: var(--shadow-lg); border-color:#2ad4ff55}
+    .media{position:relative; overflow:hidden; height:240px; background:#0a121f}
+    .media img{width:100%; height:100%; object-fit:cover; transform:scale(1.03); transition: transform .4s ease}
+    .product-card:hover .media img{transform:scale(1.07)}
+    .details{padding:1rem}
+    .details h3{margin:.2rem 0 .4rem; font-size:1.15rem}
+    .details p{margin:0; color:#9fb1cc; line-height:1.9}
+    .pricing{display:flex; align-items:baseline; gap:.6rem; margin-top:.6rem}
+    .price-current{font-weight:900; font-size:1.15rem; color:#eaf2ff}
+    .price-old{color:#7f92ad; text-decoration: line-through}
+    .actions{display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:0 1rem 1rem}
+    .icon-btn{background:#0f1a2c; color:#cfe9ff; border:1px solid rgba(255,255,255,.14); padding:.6rem .9rem; border-radius:999px; font-weight:700; display:inline-flex; gap:.45rem; align-items:center; transition: transform .15s ease, background .2s ease; box-shadow: var(--shadow-md)}
+    .icon-btn:hover{transform:translateY(-1px); background:#0e1a2b}
+    @media (min-width:768px){.product-card{grid-column: span 6}}
+    @media (min-width:1024px){.product-card{grid-column: span 3}}
+    /* Trust */
+    .trust{display:grid; gap:1rem; grid-template-columns: repeat(12, 1fr)}
+    .trust-card{grid-column: span 12; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:1rem; display:flex; gap:.9rem; align-items:flex-start}
+    .trust-icon{width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background:var(--soft); border:1px solid var(--stroke); color:#8fe3ff; font-weight:900}
+    .trust h4{margin:.1rem 0 .2rem}
+    .trust p{margin:0; color:#a5b6cf}
+    @media(min-width:768px){.trust-card{grid-column: span 6}}
+    @media(min-width:1024px){.trust-card{grid-column: span 3}}
+    /* Values interactive */
+    .values-grid{display:grid; gap:1rem; grid-template-columns: repeat(12, 1fr)}
+    .value-card{grid-column: span 12; position:relative; overflow:hidden; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.14); min-height:180px; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; cursor:pointer}
+    .value-card:hover{transform:translateY(-4px); box-shadow:0 18px 60px rgba(0,0,0,.45); border-color:#2ad4ff55}
+    .value-icon{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; font-size:56px; font-weight:900; color:#9fe2ff; opacity:.25; filter:blur(.2px); transition:opacity .25s ease, transform .25s ease}
+    .value-content{position:absolute; inset:0; padding:1rem; display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(180deg, transparent 40%, rgba(10,18,31,.65) 100%); color:#eaf2ff}
+    .value-title{font-weight:900; font-size:1.1rem; letter-spacing:.3px; margin:0 0 .25rem}
+    .value-text{margin:0; color:#b7c9e3; line-height:1.9; max-height:0; overflow:hidden; transition:max-height .35s ease}
+    .value-chip{position:absolute; top:10px; left:10px; background:linear-gradient(135deg,#26b0ff 0%, #00d4c0 100%); color:#04121e; font-weight:900; border-radius:999px; padding:.28rem .6rem; box-shadow:0 8px 20px rgba(38,176,255,.35)}
+    .value-card:hover .value-icon{opacity:.08; transform:scale(1.06)}
+    .value-card:hover .value-text{max-height:160px}
+    @media(min-width:768px){.value-card{grid-column: span 6}}
+    @media(min-width:1024px){.value-card{grid-column: span 4}}
+    footer{max-width:1160px; margin:2rem auto 2.2rem; padding:1rem; color:#9fb1cc; text-align:center; border-top:1px solid rgba(255,255,255,.12)}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="nav">
+      <div class="links">
+        <a href="#mission">عنّا</a>
+        <a href="#values">قيمنا</a>
+        <a href="#products">منتجات</a>
+        <a href="#trust">لماذا نحن</a>
+        <a href="#contact">تواصل</a>
+      </div>
+      <div style="display:flex; gap:.6rem; align-items:center">
+        <span class="chip">العلامة: serafrozen</span>
+        <a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="brand-hero" aria-label="العلامة التجارية">
+    <div class="brand-bg" aria-hidden="true"></div>
+    <div class="brand-logo">
+      <img src="images/1.PNG" alt="شعار serafrozen">
+    </div>
+    <div class="brand-text">
+      <h1>شركة البيارق الكويتية</h1>
+      <p>العلامة التجارية: serafrozen</p>
+    </div>
+  </section>
+
+  <section class="promo" aria-label="عروض الأسبوع">
+    <div class="promo-bar">
+      <div class="promo-left">
+        <span class="pulse" aria-hidden="true"></span>
+        <strong>عروض الأسبوع</strong>
+        <span class="chip">تنتهي خلال</span>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="time"><span id="dd">00</span> يوم</div>
+        <div class="time"><span id="hh">00</span> ساعة</div>
+        <div class="time"><span id="mm">00</span> دقيقة</div>
+        <div class="time"><span id="ss">00</span> ثانية</div>
+      </div>
+      <a class="btn" href="https://wa.me/96569018411?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B9%D8%B1%D9%88%D8%B6%20%D9%87%D8%B0%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9" target="_blank" rel="noopener">اطلب العرض</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="mission" class="section">
+      <h2>التواصل بالروابط الحقيقية، من خلال الأطعمة اللذيذة والصديقة للكوكب</h2>
+      <p class="lead">تدرك شركة "البيارق المصرية للمواد الغذائية" أهمية الغذاء في حياة الناس - وقدرته على جمع الناس والأسر والمجتمعات معًا. لذا، يجمع هدفنا بين كل ما نقدره - "الاحتفال بالروابط الحقيقية من خلال "سيرا فروزن" الطعام اللذيذ والصديق للكوكب". نسعى لإحداث فرق اليوم وغدًا وللأجيال القادمة.</p>
+      <p class="lead">نحقق ذلك من خلال النجاح معًا مع فرقنا وشركائنا في العمل والمجتمع حول العالم - لأننا نعلم أن النجاح المشترك يعني النمو والتقدم معًا.</p>
+    </section>
+
+    <section id="values" class="section">
+      <h2>تعرف على قيمنا</h2>
+      <div class="values-grid">
+        <article class="value-card" tabindex="0" aria-label="قيمة: عائلة">
+          <span class="value-chip">عائلة</span>
+          <div class="value-icon">👪</div>
+          <div class="value-content"><h3 class="value-title">كن جزءًا من عائلتنا</h3><p class="value-text">نعتني ببعضنا كعائلة، وصحة وسلامة فريقنا أولويتنا الدائمة.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: أصالة">
+          <span class="value-chip">أصالة</span>
+          <div class="value-icon">🤝</div>
+          <div class="value-content"><h3 class="value-title">كن أصيلًا</h3><p class="value-text">ثقافة شاملة تُسمع فيها الأفكار وتُقدّر المساهمات عبر فرق متنوعة عالميًا.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: ثقة">
+          <span class="value-chip">ثقة</span>
+          <div class="value-icon">🛡️</div>
+          <div class="value-content"><h3 class="value-title">كن شريكًا موثوقًا</h3><p class="value-text">مسؤولية ومرونة وعلاقات حقيقية تقود إلى نتائج ثابتة.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: الابتكار">
+          <span class="value-chip">الابتكار</span>
+          <div class="value-icon">⚡</div>
+          <div class="value-content"><h3 class="value-title">كن رائدًا في الابتكار</h3><p class="value-text">تطوير مستمر لمنتجات تلبي الاحتياجات وتتجاوز التوقعات دون التنازل عن الجودة.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: الاستدامة">
+          <span class="value-chip">الاستدامة</span>
+          <div class="value-icon">🌿</div>
+          <div class="value-content"><h3 class="value-title">التزم بالاستدامة</h3><p class="value-text">تقليل الأثر البيئي وتشجيع ممارسات مسؤولة عبر العمليات كافة.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: المسؤولية الاجتماعية">
+          <span class="value-chip">المسؤولية الاجتماعية</span>
+          <div class="value-icon">🏫</div>
+          <div class="value-content"><h3 class="value-title">كن نشطًا مجتمعيًا</h3><p class="value-text">مبادرات خيرية وشراكات تُحسّن الحياة وتدعم النمو المستدام.</p></div>
+        </article>
+        <article class="value-card" tabindex="0" aria-label="قيمة: التواصل مع العملاء">
+          <span class="value-chip">التواصل مع العملاء</span>
+          <div class="value-icon">📞</div>
+          <div class="value-content"><h3 class="value-title">كن قريبًا من عملائك</h3><p class="value-text">الاستماع والاستجابة المستمرة لتحسين المنتجات والخدمات.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <h2>منتجاتنا</h2>
+      <div class="grid">
+        <article class="product-card" data-promo="true">
+          <div class="media"><img src="images/potatoes.jpg" alt="بطاطس نصف مقلية" loading="lazy" decoding="async"></div>
+          <div class="details"><h3>بطاطس نصف مقلية</h3><p>مقرمشة وجاهزة خلال دقائق.</p>
+            <div class="pricing"><span class="price-current" data-sale="0.990">0.990 د.ك</span><span class="price-old" data-base="1.650">1.650 د.ك</span></div>
+          </div>
+          <div class="actions"><a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">اطلب الآن</a><span class="icon-btn">serafrozen</span></div>
+        </article>
+
+        <article class="product-card" data-promo="true">
+          <div class="media"><img src="images/okra.jpg" alt="بامية ممتازة" loading="lazy" decoding="async"></div>
+          <div class="details"><h3>بامية ممتازة</h3><p>مغسولة ومقطعة وجاهزة للطهي.</p>
+            <div class="pricing"><span class="price-current" data-sale="0.260">0.260 د.ك</span><span class="price-old" data-base="0.320">0.320 د.ك</span></div>
+          </div>
+          <div class="actions"><a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">اطلب الآن</a><span class="icon-btn">طبيعي 100%</span></div>
+        </article>
+
+        <article class="product-card" data-promo="true">
+          <div class="media"><img src="images/molokhia.jpg" alt="ملوخية مجمدة" loading="lazy" decoding="async"></div>
+          <div class="details"><h3>ملوخية مجمدة</h3><p>طبيعية 100% جاهزة للطهي.</p>
+            <div class="pricing"><span class="price-current" data-sale="0.190">0.190 د.ك</span><span class="price-old" data-base="0.320">0.320 د.ك</span></div>
+          </div>
+          <div class="actions"><a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">اطلب الآن</a><span class="icon-btn">اختيار العائلات</span></div>
+        </article>
+
+        <article class="product-card" data-promo="true">
+          <div class="media"><img src="images/zero.jpg" alt="باميه زيرو" loading="lazy" decoding="async"></div>
+          <div class="details"><h3>باميه زيرو</h3><p>باميه زيرو منتقاة بعناية، غنية بالألياف الطبيعية.</p>
+            <div class="pricing"><span class="price-current" data-sale="0.390">0.390 د.ك</span><span class="price-old" data-base="0.540">0.540 د.ك</span></div>
+          </div>
+          <div class="actions"><a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">اطلب الآن</a><span class="icon-btn">serafrozen</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="trust" class="section">
+      <h2>لماذا نحن</h2>
+      <div class="trust">
+        <div class="trust-card"><div class="trust-icon">Q</div><div><h4>شهادات جودة</h4><p>التزام بمعايير سلامة الغذاء وتعبئة مطابقة للاشتراطات.</p></div></div>
+        <div class="trust-card"><div class="trust-icon">KW</div><div><h4>بلد المنشأ</h4><p>اختيار موردين موثوقين وتتبع كامل للمصدر.</p></div></div>
+        <div class="trust-card"><div class="trust-icon">❄︎</div><div><h4>سلسلة تبريد</h4><p>نقل وتخزين مبرد يحافظ على القيم الغذائية.</p></div></div>
+        <div class="trust-card"><div class="trust-icon">24h</div><div><h4>استرجاع 24 ساعة</h4><p>تعهد استرجاع/استبدال خلال 24 ساعة عند وجود عيب.</p></div></div>
+      </div>
+    </section>
+
+    <section id="vision" class="section">
+      <h2>رؤيتنا</h2>
+      <p class="lead">أن نكون الخيار الأول عالميًا في مجال الأغذية المجمدة، من خلال تقديم منتجات مبتكرة ومستدامة تلبي توقعات العملاء وتتجاوزها.</p>
+      <h2 style="margin-top:1rem">رسالتنا</h2>
+      <p class="lead">توفير أطعمة مجمدة عالية الجودة تجمع بين المذاق الرائع والقيمة الغذائية، مع التزام راسخ بالاستدامة والمسؤولية الاجتماعية.</p>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>تواصل</h2>
+      <p class="lead">للطلبات والاستفسارات: واتساب أو قنوات التواصل.</p>
+      <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+        <a class="btn" href="https://wa.me/96569018411" target="_blank" rel="noopener">واتساب</a>
+        <a class="icon-btn" href="https://instagram.com/yourpage" target="_blank" rel="noopener">انستجرام</a>
+        <a class="icon-btn" href="https://facebook.com/yourpage" target="_blank" rel="noopener">فيسبوك</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2025 شركة البيارق الكويتية — العلامة التجارية serafrozen</footer>
+
+  <script>
+    // نهاية عروض الأسبوع (الأشهر تبدأ من 0)
+    const endDate = new Date(2025, 9, 3, 23, 59, 59).getTime();
+    function pad(n){return n.toString().padStart(2,'0')}
+    function updateCountdown(){
+      const now = Date.now(); let diff = endDate - now; if(diff < 0) diff = 0;
+      const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000),
+            m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+      document.getElementById('dd').textContent = pad(d);
+      document.getElementById('hh').textContent = pad(h);
+      document.getElementById('mm').textContent = pad(m);
+      document.getElementById('ss').textContent = pad(s);
+      const promoActive = diff > 0;
+      document.querySelectorAll('.product-card').forEach(card=>{
+        const onPromo = String(card.dataset.promo||'false') === 'true';
+        const current = card.querySelector('.price-current');
+        const old = card.querySelector('.price-old');
+        if(!current || !old) return;
+        const sale = current.getAttribute('data-sale') || '';
+        const base = old.getAttribute('data-base') || '';
+        if(promoActive && onPromo && sale && base){
+          current.textContent = sale + ' د.ك';
+          old.textContent = base + ' د.ك';
+          old.style.display = '';
+        }else{
+          const finalPrice = base || sale || current.textContent.replace(' د.ك','');
+          current.textContent = (finalPrice ? finalPrice : '') + ' د.ك';
+          old.textContent = ''; old.style.display = 'none';
+        }
+      });
+      setTimeout(updateCountdown, 1000);
+    }
+    updateCountdown();
+  </script>
+</body>
+</html>
